@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YGChecker — проверка игры перед модерацией Яндекс.Игр</title>
+  <meta name="description" content="Неофициальный чекер соответствия техническим требованиям Яндекс.Игр. Всё выполняется локально в браузере.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <h1>YG<span class="frost">Checker</span></h1>
+        <span class="badge-unofficial">неофициальный</span>
+      </div>
+      <p class="trust">🔒 Всё выполняется <strong>локально в браузере</strong> — файлы никуда не отправляются</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <details class="howto" open>
+      <summary>Как пользоваться — 30 секунд</summary>
+      <div class="howto-body">
+        <ol>
+          <li><strong>Соберите билд</strong> — тот, что загрузили бы в Консоль Яндекса (экспортированный, не исходники).</li>
+          <li><strong>Перетащите</strong> .zip или папку билда в поле ниже. Ничего никуда не отправляется.</li>
+          <li><strong>Разберите отчёт:</strong> ❌ — чинить обязательно; 🟡 — проверить самому (код не уверен); ⚪ — кодом не проверяется, сверяйтесь по чек-листу; ✅ — порядок.</li>
+        </ol>
+        <p class="legend">
+          Кликните на любую строку проверки — сначала идёт объяснение <em>«простыми словами»</em>, ниже — <em>технические детали</em> и найденные места в коде.
+          Для спора с модерацией скачайте отчёт .md и приложите его.
+        </p>
+      </div>
+    </details>
+
+    <section id="dropzone" class="dropzone" aria-label="Загрузка проекта">
+      <p class="dz-title">Перетащите <strong>.zip</strong> игры или <strong>папку билда</strong> — или выберите вручную</p>
+      <div class="dz-buttons">
+        <button id="btn-pick-zip" class="btn primary" type="button">Выбрать .zip</button>
+        <button id="btn-pick-folder" class="btn" type="button">Выбрать папку</button>
+      </div>
+      <p id="dropzone-status" class="dz-status" role="status"></p>
+      <input type="file" id="input-zip" accept=".zip,application/zip" hidden>
+      <input type="file" id="input-folder" webkitdirectory directory multiple hidden>
+    </section>
+
+    <p id="project-info" class="project-info" aria-live="polite"></p>
+    <p id="progress" class="progress hidden">Проверяю… <span class="spinner"></span></p>
+
+    <section id="counters" class="counters hidden" aria-label="Сводка">
+      <div class="counter"><span id="cnt-total">0</span><label>проверено</label></div>
+      <div class="counter pass"><span id="cnt-pass">0</span><label>готово</label></div>
+      <div class="counter fail"><span id="cnt-fail">0</span><label>чинить</label></div>
+      <div class="counter warn"><span id="cnt-warn">0</span><label>проверить</label></div>
+      <div class="counter manual"><span id="cnt-manual">0/0</span><label>вручную</label></div>
+    </section>
+
+    <h2 id="results-header" class="hidden">Результаты</h2>
+    <div id="results"></div>
+
+    <div id="export-buttons" class="export hidden">
+      <button id="btn-export" class="btn primary" type="button">Скачать отчёт .md</button>
+      <button id="btn-copy" class="btn" type="button">Скопировать отчёт</button>
+    </div>
+
+    <section id="manual-section">
+      <h2>Ручная проверка</h2>
+      <p class="hint">Кодом не проверяется — пройдитесь сами. Отметки сохраняются в браузере для этого проекта.</p>
+      <div id="manual-checklist" class="hidden"></div>
+    </section>
+
+    <details class="moderation-info">
+      <summary>Про модерацию — полезно знать</summary>
+      <ul>
+        <li>Проверка занимает <strong>3–5 рабочих дней</strong> (контентная — 1–2 дня).</li>
+        <li>Кулдаун после отклонения <strong>удваивается</strong> каждый раз: 1 день → 2 → 4 → 8 → максимум 16 дней. Кнопка сброса — раз в 28 дней.</li>
+        <li>Не согласны с решением — <strong>кнопка обращения в карточке черновика</strong> игры в Консоли разработчика.</li>
+        <li>Перед отправкой прогони черновик с <a href="https://yandex.ru/dev/games/doc/ru/console/test-game" target="_blank" rel="noopener">debug-панелью</a> (параметр <code>debug-mode=16</code> к URL игры).</li>
+        <li>Приватность: сетевых запросов нет, единственная библиотека (JSZip) лежит локально в <code>vendor/</code>. Проверяйте офлайн или через DevTools → Network.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Неофициальный community-инструмент. Не аффилирован с Яндексом и не гарантирует прохождение
+      модерации — финальное решение принимает Яндекс.Игры. Чек-лист сверен с
+      <a href="https://yandex.ru/dev/games/doc/ru/concepts/requirements" target="_blank" rel="noopener">официальными требованиями</a>: <span id="verified-at"></span>.</p>
+      <p class="small">Автоправил: <span id="cnt-rules">0</span> · MIT License</p>
+
+      <div class="credit">
+        <span class="credit-snow" aria-hidden="true">
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+          <span class="credit-snowflake"></span>
+        </span>
+        <span class="credit-drift d1" aria-hidden="true"></span>
+        <span class="credit-drift d2" aria-hidden="true"></span>
+        <span class="credit-drift d3" aria-hidden="true"></span>
+        <span class="credit-text">by <span class="credit-name">Fookix</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="src/core/namespace.js"></script>
+  <script src="src/core/file-source.js"></script>
+  <script src="src/core/scanner.js"></script>
+  <script src="src/core/engine.js"></script>
+  <script src="src/core/manual-checklist.js"></script>
+  <script src="src/rules/engine-detect.js"></script>
+  <script src="src/rules/sdk-connected.js"></script>
+  <script src="src/rules/yagames-init.js"></script>
+  <script src="src/rules/sdk-init-order.js"></script>
+  <script src="src/rules/loadingapi-ready.js"></script>
+  <script src="src/rules/gameplayapi-start-stop.js"></script>
+  <script src="src/rules/pause-resume-events.js"></script>
+  <script src="src/rules/fullscreen-ads.js"></script>
+  <script src="src/rules/rewarded-ads.js"></script>
+  <script src="src/rules/sticky-banner.js"></script>
+  <script src="src/rules/ad-pause-callbacks.js"></script>
+  <script src="src/rules/third-party-ads.js"></script>
+  <script src="src/rules/payments-sdk.js"></script>
+  <script src="src/rules/monetization.js"></script>
+  <script src="src/rules/no-s3-hardcode.js"></script>
+  <script src="src/rules/progress-persistence.js"></script>
+  <script src="src/rules/fullscreen-mobile.js"></script>
+  <script src="src/rules/no-scroll.js"></script>
+  <script src="src/rules/longtap-fix.js"></script>
+  <script src="src/rules/video-controls.js"></script>
+  <script src="src/rules/index-html-root.js"></script>
+  <script src="src/rules/filenames-valid.js"></script>
+  <script src="src/rules/size-limit.js"></script>
+  <script src="src/rules/draft-markers.js"></script>
+  <script src="src/rules/localization.js"></script>
+  <script src="src/rules/third-party-auth.js"></script>
+  <script src="src/ui/dropzone.js"></script>
+  <script src="src/ui/report.js"></script>
+  <script src="src/ui/app.js"></script>
+</body>
+</html>

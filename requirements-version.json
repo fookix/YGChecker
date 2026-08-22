@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-08-22",
+  "sources": [
+    "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+    "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+    "https://yandex.ru/dev/games/doc/ru/sdk/sdk-game-events",
+    "https://yandex.ru/dev/games/doc/ru/sdk/sdk-events",
+    "https://yandex.ru/dev/games/doc/ru/sdk/sdk-adv",
+    "https://yandex.ru/dev/games/doc/ru/sdk/sdk-purchases",
+    "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+    "https://yandex.ru/dev/games/doc/ru/release-notes"
+  ],
+  "notes": [
+    "С 01.07.2026 упразднены пункты 1.5, 3.7.3, 3.8 (влиты в 4.1, 1.4 и 1.13.2) — в чек-листе отсутствуют корректно.",
+    "С 23.06.2026 действует пункт 1.13.6 (список покупок соответствует Консоли) — покрыт ручной проверкой 1.13.",
+    "Стики-баннер: подтверждены методы getBannerAdvStatus / showBannerAdv / hideBannerAdv.",
+    "Платежи: кроме getPayments доступен прямой доступ ysdk.payments (с 20.06.2025).",
+    "Спор модерации: email-адреса больше нет — кнопка обращения в карточке черновика в Консоли разработчика.",
+    "Минификация (тесты terser/esbuild 2026-08-22): глобальный объект YaGames, имена свойств SDK и строковые литералы событий НЕ переименовываются; локальная переменная ysdk переименовывается — паттерны поиска не привязаны к ресиверу."
+  ]
+}
