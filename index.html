@@ -17,6 +17,11 @@
       </div>
       <p class="trust">🔒 Всё выполняется <strong>локально в браузере</strong> — файлы никуда не отправляются</p>
     </div>
+    <div class="wrap channel-line">
+      <a class="channel-chip" id="channel-chip" href="https://t.me/fookix" target="_blank" rel="noopener">
+        <span class="chip-dot" aria-hidden="true"></span>Канал с обновами и разборами модерации — <strong>@fookix</strong> ↗
+      </a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -58,11 +63,24 @@
     </section>
 
     <h2 id="results-header" class="hidden">Результаты</h2>
+
+    <section id="celebrate" class="celebrate hidden" aria-live="polite">
+      <span class="celebrate-snow" aria-hidden="true"></span>
+      <p class="celebrate-title">Всё чисто с первого прогона ❄️</p>
+      <p class="celebrate-sub">Технические требования Яндекс.Игр соблюдены. Можно отправлять на модерацию.</p>
+      <div class="celebrate-actions">
+        <button id="btn-share-clean" class="btn primary" type="button">Рассказать в Telegram</button>
+        <a class="btn" id="celebrate-channel" href="https://t.me/fookix" target="_blank" rel="noopener">Обновы и разборы — @fookix</a>
+      </div>
+    </section>
+
     <div id="results"></div>
 
     <div id="export-buttons" class="export hidden">
       <button id="btn-export" class="btn primary" type="button">Скачать отчёт .md</button>
       <button id="btn-copy" class="btn" type="button">Скопировать отчёт</button>
+      <button id="btn-share" class="btn" type="button">Рассказать в Telegram</button>
+      <button id="btn-reset" class="btn" type="button">Проверить другую игру</button>
     </div>
 
     <section id="manual-section">
@@ -104,7 +122,7 @@
         <span class="credit-drift d1" aria-hidden="true"></span>
         <span class="credit-drift d2" aria-hidden="true"></span>
         <span class="credit-drift d3" aria-hidden="true"></span>
-        <span class="credit-text">by <span class="credit-name">Fookix</span></span>
+        <span class="credit-text">by <a class="credit-name" id="credit-name" href="https://t.me/fookix" target="_blank" rel="noopener" title="Канал автора">Fookix</a></span>
       </div>
     </div>
   </footer>

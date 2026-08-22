@@ -11,9 +11,16 @@
   var root = typeof window !== 'undefined' ? window : globalThis;
 
   root.YGChecker = {
-    version: '1.0.0',
+    version: '1.1.0',
     // Дата последней сверки чек-листа с официальной документацией Яндекса.
     verifiedAt: '2026-08-22',
+
+    // Канал автора: обновы чекера, разборы модерации. Подставляется в шапку, футер и отчёт.
+    social: {
+      channel: 'https://t.me/fookix',
+      channelLabel: '@fookix',
+      repo: 'https://github.com/fookix/YGChecker'
+    },
 
     rules: [],
     registerRule: function (rule) {

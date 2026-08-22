@@ -111,6 +111,14 @@
     lines.push('---');
     lines.push('Отчёт сгенерирован неофициальным инструментом YGChecker (сверка требований: ' +
       YG.verifiedAt + '). Финальное решение принимает модерация Яндекс.Игр.');
+    var soc = YG.social || {};
+    if (soc.repo || soc.channel) {
+      lines.push('');
+      var tail = ['Инструмент бесплатный и работает локально в браузере.'];
+      if (soc.repo) tail.push('Открытый код: ' + soc.repo);
+      if (soc.channel) tail.push('Обновления и разборы модерации: ' + soc.channel);
+      lines.push(tail.join(' · '));
+    }
     return lines.join('\n');
   }
 

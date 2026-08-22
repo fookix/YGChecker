@@ -71,6 +71,26 @@ code {
 }
 .trust strong { color: var(--text); }
 
+/* Строка канала под шапкой — единственная «реклама» в инструменте, держим тихой. */
+.channel-line { padding: 0 14px 10px; }
+.channel-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; color: var(--muted);
+  border: 1px solid var(--border-soft); border-radius: 999px;
+  padding: 3px 11px;
+  background: rgba(18, 23, 33, 0.45);
+  transition: color 0.15s, border-color 0.15s;
+}
+.channel-chip:hover { color: var(--text); border-color: #2e3a4e; text-decoration: none; }
+.channel-chip strong { color: var(--accent); font-weight: 600; }
+.chip-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 5px rgba(63, 185, 80, 0.8);
+  animation: chip-pulse 2.4s ease-in-out infinite;
+}
+@keyframes chip-pulse { 50% { opacity: 0.45; } }
+
 /* ---------- Как пользоваться (для новичков) ---------- */
 .howto {
   margin: 10px 0; background: var(--panel); border: 1px solid var(--border-soft);
@@ -200,7 +220,50 @@ h2 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); text-transform: u
 .rule.pass { border-left: 3px solid var(--pass); }
 .rule.info { border-left: 3px solid var(--border); }
 
-.export { display: flex; gap: 8px; margin: 14px 0; }
+/* ---------- Праздник при чистом прогоне ---------- */
+.celebrate {
+  position: relative; overflow: hidden;
+  margin: 14px 0 8px; padding: 22px 16px; text-align: center;
+  border: 1px solid rgba(63, 185, 80, 0.35);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(400px 120px at 50% -20%, rgba(63, 185, 80, 0.12), transparent 70%),
+    var(--panel);
+}
+.celebrate-title {
+  margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+}
+.celebrate-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.celebrate-actions {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px;
+}
+/* Спокойный снегопад внутри плашки — она создаётся под скриншот. */
+.celebrate-snow { position: absolute; inset: 0; pointer-events: none; }
+.celebrate-snow::before,
+.celebrate-snow::after {
+  content: ""; position: absolute; top: -8%;
+  width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0;
+  box-shadow:
+    46px 18px 0 -0.5px #fff, 112px 6px 0 -1px #fff, 178px 24px 0 #fff, 238px 12px 0 -1px #fff,
+    305px 20px 0 -0.5px #fff, 372px 4px 0 -1px #fff, 438px 22px 0 #fff, 505px 8px 0 -0.5px #fff,
+    572px 26px 0 -1px #fff, 638px 14px 0 #fff, 700px 2px 0 -1px #fff, 760px 20px 0 -0.5px #fff;
+  animation: celebrate-fall 7s linear infinite;
+}
+.celebrate-snow::after {
+  animation-duration: 10.5s; animation-delay: -3.2s;
+  box-shadow:
+    22px 26px 0 -1px #fff, 92px 10px 0 -0.5px #fff, 152px 22px 0 #fff, 214px 6px 0 -1px #fff,
+    276px 18px 0 -0.5px #fff, 342px 8px 0 -1px #fff, 408px 24px 0 #fff, 474px 12px 0 -0.5px #fff,
+    540px 2px 0 -1px #fff, 606px 20px 0 #fff, 668px 10px 0 -0.5px #fff, 724px 24px 0 -1px #fff;
+}
+@keyframes celebrate-fall {
+  0%   { transform: translate(0, -40px); opacity: 0; }
+  10%  { opacity: 0.85; }
+  85%  { opacity: 0.5; }
+  100% { transform: translate(30px, 150px); opacity: 0; }
+}
+
+.export { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
 
 /* ---------- Ручная проверка ---------- */
 #manual-section .hint { color: var(--faint); font-size: 12px; margin: 4px 0 8px; }
@@ -261,7 +324,11 @@ h2 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); text-transform: u
   font-size: 11.5px; letter-spacing: 0.02em; color: var(--faint);
   transition: color 0.2s; white-space: nowrap;
 }
-.credit-name { color: var(--muted); font-weight: 600; transition: color 0.2s; }
+.credit-name {
+  color: var(--muted); font-weight: 600; transition: color 0.2s;
+}
+a.credit-name { text-decoration: none; }
+a.credit-name:hover { text-decoration: none; }
 .credit:hover .credit-text { color: var(--muted); }
 .credit:hover .credit-name { color: var(--accent); }
 
@@ -322,6 +389,8 @@ h2 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); text-transform: u
 @media (prefers-reduced-motion: reduce) {
   .credit:hover .credit-snowflake { animation: none; opacity: 0; }
   .credit:hover .credit-drift { transition: none; transform: scaleX(1); }
+  .celebrate-snow::before, .celebrate-snow::after { animation: none; opacity: 0; }
+  .chip-dot { animation: none; }
 }
 
 /* ---------- Адаптив ---------- */

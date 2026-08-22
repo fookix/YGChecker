@@ -71,4 +71,4 @@ node test/run-tests.js
 - лицензия mit
 - спор с модерацией — кнопка в карточке черновика в консоли разработчика, не email
 
-made by fookix
+made by fookix — канал с обновлениями и разборами модерации: https://t.me/fookix
