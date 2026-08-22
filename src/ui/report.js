@@ -12,12 +12,21 @@
     '4': 'Раздел 4. Реклама'
   };
 
+  /* Подсветка главного в сводке: числа — «маркером», имена в кавычках — кодом.
+     Работает по esc()-строке, поэтому кавычка там — &quot;. */
+  function highlightSummary(safe) {
+    return safe
+      .replace(/&quot;([^&]{1,80})&quot;/g, '<code>$1</code>')
+      .replace(/\d+(?:[.,]\d+)*/g, '<span class="hl-num">$&</span>');
+  }
+
   function ruleRow(r) {
     var details = [];
+    // Сначала — результат (что нашлось), объяснения ниже.
+    if (r.summary) details.push('<p class="r-summary">' + highlightSummary(esc(r.summary)) + '</p>');
     if (r.rule.plain) {
       details.push('<p class="r-plain"><span class="lvl-tag lvl-plain">простыми словами</span>' + esc(r.rule.plain) + '</p>');
     }
-    if (r.summary) details.push('<p class="r-summary">' + esc(r.summary) + '</p>');
     if (r.details) details.push('<p class="r-details"><span class="lvl-tag lvl-tech">технически</span>' + esc(r.details) + '</p>');
     if (r.matches && r.matches.length) {
       var items = r.matches.slice(0, 10).map(function (m) {
